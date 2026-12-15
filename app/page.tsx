@@ -208,17 +208,28 @@ export default async function HomePage() {
               </div>
               <div className="co-biz-grid">
                 {areasInOffice(office.id).map((b) => (
-                  <Link key={b.slug} className="co-biz co-biz--open" href={`/business/${b.slug}`}>
-                    <span className="co-biz-en">{b.en}</span>
-                    <strong>{b.name}</strong>
+                  /*
+                    회장 지시(2026-12-15): 화살표 대신 「자료 및 시험문제」로 — 독자가 쉽게
+                    찾게. 카드 어디를 눌러도 그 분야 화면 처음으로 가고, 「자료 및
+                    시험문제」만은 그 화면의 업무자료 · 평가문제 자리로 곧장 간다.
+                    링크 안에 링크를 둘 수 없으므로, 카드 전체를 덮는 첫 링크와
+                    그 위에 올라선 둘째 링크로 나눈다.
+                  */
+                  <div key={b.slug} className="co-biz co-biz--open">
+                    <Link className="co-biz-main" href={`/business/${b.slug}`}>
+                      <span className="co-biz-en">{b.en}</span>
+                      <strong>{b.name}</strong>
+                    </Link>
                     <p>{b.line}</p>
                     <span className="co-biz-foot">
                       <span className="co-biz-count">{b.curriculum.length}개 주제</span>
                       {/* 시크릿 오피스는 세부를 웹에 두지 않는다 (보고서 3.5) */}
                       {b.offlineOnly && <span className="co-biz-lock">상담 후 오프라인</span>}
-                      <i aria-hidden="true">→</i>
+                      <Link className="co-biz-go" href={`/business/${b.slug}#library`}>
+                        자료 및 시험문제 <i aria-hidden="true">→</i>
+                      </Link>
                     </span>
-                  </Link>
+                  </div>
                 ))}
               </div>
             </div>

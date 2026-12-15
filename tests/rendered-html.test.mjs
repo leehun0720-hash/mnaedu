@@ -145,6 +145,18 @@ test("the page carries the right-hand rail", async () => {
   assert.match(html, /site-rail/);
 });
 
+test("주요업무 카드마다 「자료 및 시험문제」로 곧장 가는 단추가 있다", async () => {
+  // 회장 지시(2026-12-15): 화살표 대신 「자료 및 시험문제」 — 독자가 쉽게 찾게
+  const html = await renderHtml("/");
+  for (const slug of ["brokerage", "dispute", "financing", "family-office", "investor-club"]) {
+    assert.match(
+      html,
+      new RegExp(`href="/business/${slug}#library"[^>]*>자료 및 시험문제`),
+      `${slug} 카드에 「자료 및 시험문제」 단추가 없다`
+    );
+  }
+});
+
 test("주요업무 화면에서 그 자리에서 상담을 신청한다", async () => {
   // 회장 지적(2026-10-08): 문제를 읽다 상담 신청을 하면 첫 화면으로 빠져나갔다
   const html = await renderHtml("/business/brokerage");
